@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>譚婷婷 (Tán Tíngtíng) | 黎明科大數位多媒體系 · 海洋個人主頁與作品集</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Prompt for Thai, Noto Sans TC for Traditional Chinese, Montserrat & Poppins for Latin -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ocean: {
+                            deep: '#03254C',
+                            blue: '#1167B1',
+                            teal: '#189AB4',
+                            seafoam: '#75E6DA',
+                            foamLight: '#D4F1F4',
+                            sand: '#F7E7CE',
+                            coral: '#FF6F61',
+                            sun: '#FDB813'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'Noto Sans TC', 'Poppins', 'Prompt', 'sans-serif'],
+                        thai: ['Prompt', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 5s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'wave-slow': 'wave 15s linear infinite',
+                        'wave-fast': 'wave 8s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s infinite',
+                        'swim': 'swim 16s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-10px) rotate(2deg)' },
+                        },
+                        wave: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.6', filter: 'drop-shadow(0 0 15px rgba(117, 230, 218, 0.4))' },
+                            '50%': { opacity: '0.95', filter: 'drop-shadow(0 0 28px rgba(24, 154, 180, 0.85))' }
+                        },
+                        swim: {
+                            '0%': { transform: 'translateX(-10%) translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateX(105vw) translateY(-20px) rotate(5deg)' },
+                            '50.1%': { transform: 'translateX(105vw) translateY(-20px) rotateY(180deg)' },
+                            '100%': { transform: 'translateX(-10%) translateY(0) rotateY(180deg)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(180deg, #021B38 0%, #03254C 30%, #0B4F8A 65%, #083358 100%);
+            color: #E2E8F0;
+            font-family: 'Montserrat', 'Noto Sans TC', 'Prompt', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Glassmorphism Card Style with Ocean Tint */
+        .glass-card {
+            background: rgba(3, 37, 76, 0.62);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(117, 230, 218, 0.25);
+            box-shadow: 0 12px 35px 0 rgba(1, 15, 30, 0.45);
+        }
+
+        .glass-card-hover {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(117, 230, 218, 0.65);
+            box-shadow: 0 16px 40px 0 rgba(24, 154, 180, 0.38);
+        }
+
+        /* Sandy Button */
+        .btn-sand {
+            background: linear-gradient(135deg, #F7E7CE 0%, #E6C594 100%);
+            color: #03254C;
+        }
+        .btn-sand:hover {
+            background: linear-gradient(135deg, #FFF1DA 0%, #F7E7CE 100%);
+            box-shadow: 0 0 20px rgba(247, 231, 206, 0.55);
+        }
+
+        /* Coral Button */
+        .btn-coral {
+            background: linear-gradient(135deg, #FF6F61 0%, #E05344 100%);
+            color: #FFFFFF;
+        }
+        .btn-coral:hover {
+            background: linear-gradient(135deg, #FF8578 0%, #FF6F61 100%);
+            box-shadow: 0 0 20px rgba(255, 111, 97, 0.55);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 9px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #021B38;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #189AB4;
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #75E6DA;
+        }
+
+        /* Pinyin Typography Ruby Styling */
+        ruby {
+            ruby-position: over;
+        }
+        rt {
+            font-size: 0.68em;
+            color: #75E6DA;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        /* Animated Water Ripple Layer */
+        .water-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 15%, rgba(117, 230, 218, 0.1) 0%, transparent 65%);
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between min-h-screen selection:bg-ocean-seafoam selection:text-ocean-deep">
+
+    <!-- Interactive Canvas Background (Bubbles & Rays) -->
+    <canvas id="oceanCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+    
+    <!-- Water Overlay for Atmosphere -->
+    <div class="water-overlay"></div>
+
+    <!-- Ambient Glowing Ocean Orbs -->
+    <div class="fixed top-[-10%] left-[-10%] w-[32rem] h-[32rem] bg-ocean-teal rounded-full mix-blend-screen filter blur-[120px] opacity-20 pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-5%] w-[35rem] h-[35rem] bg-ocean-seafoam rounded-full mix-blend-screen filter blur-[130px] opacity-15 animate-float pointer-events-none z-0"></div>
+
+    <!-- Swimming Sea Turtle (Cute Animation) -->
+    <div class="fixed top-24 left-0 z-0 animate-swim pointer-events-none opacity-45">
+        <span class="text-3xl filter drop-shadow-lg">🐢</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:px-6 lg:px-8 w-full">
+
+        <!-- ================= TOP NAVIGATION ================= -->
+        <nav class="sticky top-4 z-40 flex items-center justify-between mb-8 glass-card px-5 py-3.5 rounded-2xl">
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="text-2xl animate-bounce">🐬</span>
+                <div>
+                    <span class="font-extrabold text-sm sm:text-base tracking-wide bg-gradient-to-r from-ocean-seafoam via-white to-ocean-sand bg-clip-text text-transparent block leading-tight">
+                        譚婷婷 · Ting-Ting Tan
+                    </span>
+                    <span class="text-[10px] text-ocean-seafoam/80 hidden sm:block">黎明科大 數位多媒體系 · 海洋旅程</span>
+                </div>
+            </a>
+            
+            <!-- Desktop Menu Links -->
+            <div class="hidden lg:flex items-center gap-6 text-xs font-semibold text-slate-200">
+                <a href="#about" class="hover:text-ocean-seafoam transition">關於我與特質</a>
+                <a href="#skills" class="hover:text-ocean-seafoam transition">專業技能</a>
+                <a href="#works" class="hover:text-ocean-seafoam transition">作品與藝廊</a>
+                <a href="#intro-switcher" class="hover:text-ocean-seafoam transition">多語自我介紹</a>
+                <a href="#contact" class="hover:text-ocean-seafoam transition">聯絡資訊與留言</a>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <!-- Ambient Sound Synth Toggle -->
+                <button id="soundToggleBtn" onclick="toggleOceanSound()" class="px-3 py-1.5 rounded-xl bg-ocean-blue/40 hover:bg-ocean-blue/70 text-ocean-seafoam border border-ocean-seafoam/40 text-xs font-semibold transition-all flex items-center gap-1.5">
+                    <i id="soundIcon" class="fa-solid fa-volume-xmark"></i>
+                    <span id="soundText" class="hidden sm:inline">海浪聲效</span>
+                </button>
+                <button onclick="openModal()" class="px-3.5 py-1.5 rounded-xl btn-coral text-xs font-bold transition-all flex items-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>留言給婷婷</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ================= HERO PROFILE HEADER ================= -->
+        <header id="top" class="glass-card rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden glass-card-hover">
+            <!-- Decorative Coral & Starfish Badges -->
+            <div class="absolute top-3 right-5 text-3xl opacity-30 select-none animate-float">🐚</div>
+            <div class="absolute bottom-4 right-10 text-2xl opacity-25 select-none animate-float-slow">⭐</div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-8 sm:gap-10">
+                <!-- Avatar Container with Seashell/Wave Ring & Real Photo Fallback -->
+                <div class="flex flex-col items-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-2 bg-gradient-to-r from-ocean-seafoam via-ocean-teal to-ocean-sand rounded-full blur-md opacity-75 group-hover:opacity-100 transition duration-700 animate-pulse-glow"></div>
+                        
+                        <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full overflow-hidden border-4 border-ocean-seafoam/70 bg-gradient-to-b from-ocean-blue to-ocean-deep flex items-center justify-center shadow-2xl">
+                            <img src="image.png" alt="譚婷婷照片" class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+                        </div>
+                        <span class="absolute bottom-2 right-3 text-2xl filter drop-shadow-md bg-ocean-deep/80 rounded-full px-1.5 py-0.5 border border-ocean-seafoam/40" title="Thailand to Taiwan">🇹🇭✈️🇹🇼</span>
+                    </div>
+
+                    <div class="mt-4 flex items-center gap-2 bg-ocean-deep/80 border border-ocean-seafoam/40 text-ocean-seafoam px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        黎明科技大學 數位多媒體系
+                    </div>
+                </div>
+
+                <!-- Info Column -->
+                <div class="flex-1 text-center lg:text-left space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-ocean-seafoam/20 text-ocean-seafoam border border-ocean-seafoam/40">
+                            ✨ DIGITAL MULTIMEDIA DESIGNER
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-ocean-sand/20 text-ocean-sand border border-ocean-sand/40">
+                            🏝️ 19 歲 · 泰山追夢學子
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                        嗨！我是 <span class="bg-gradient-to-r from-ocean-seafoam via-cyan-200 to-ocean-sand bg-clip-text text-transparent">譚婷婷</span>
+                        <span class="text-lg sm:text-2xl font-semibold text-ocean-seafoam block sm:inline sm:ml-2">(Tán Tíngtíng)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-ocean-sand font-semibold">
+                        「熱愛自由，獨立自主。」— 把想像，做成可以互動與感動的作品 🌊🎨
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
+                        來自泰國廊磨喃蒲府 <span class="text-ocean-sand font-medium">(Nong Bua Lamphu)</span> 🇹🇭，跨越海洋來到台灣泰山（黎明科技大學數位多媒體系）！專注於<strong>手繪與數位插畫、視覺設計與原創動畫創作</strong>，善於透過圖畫、色彩與鏡頭記錄生活點滴，發揮無限視覺想像力。
+                    </p>
+
+                    <!-- Skill & Hobby Badges -->
+                    <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
+                        <span class="bg-ocean-blue/40 border border-ocean-seafoam/30 px-3 py-1 rounded-full text-xs font-medium text-ocean-foamLight flex items-center gap-1.5">
+                            <i class="fa-solid fa-paintbrush text-ocean-seafoam"></i> 手繪插畫
+                        </span>
+                        <span class="bg-ocean-blue/40 border border-ocean-seafoam/30 px-3 py-1 rounded-full text-xs font-medium text-ocean-foamLight flex items-center gap-1.5">
+                            <i class="fa-solid fa-laptop-code text-ocean-seafoam"></i> 數位繪圖
+                        </span>
+                        <span class="bg-ocean-blue/40 border border-ocean-seafoam/30 px-3 py-1 rounded-full text-xs font-medium text-ocean-foamLight flex items-center gap-1.5">
+                            <i class="fa-solid fa-film text-ocean-coral"></i> 原創動畫
+                        </span>
+                        <span class="bg-ocean-blue/40 border border-ocean-seafoam/30 px-3 py-1 rounded-full text-xs font-medium text-ocean-foamLight flex items-center gap-1.5">
+                            <i class="fa-solid fa-camera text-ocean-sand"></i> 生活攝影
+                        </span>
+                        <span class="bg-ocean-blue/40 border border-ocean-seafoam/30 px-3 py-1 rounded-full text-xs font-medium text-ocean-foamLight flex items-center gap-1.5">
+                            <i class="fa-solid fa-book-open text-ocean-sand"></i> 閱讀與追劇
+                        </span>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <button onclick="triggerGreeting()" class="px-5 py-2.5 rounded-xl btn-coral font-bold text-sm shadow-lg transition-all duration-300 transform hover:scale-105 active:scale-95 flex items-center gap-2">
+                            <i class="fa-solid fa-water"></i> 打個招呼 / Say Hi!
+                        </button>
+                        <a href="#works" class="px-5 py-2.5 rounded-xl btn-sand font-bold text-sm shadow-lg transition-all duration-300 flex items-center gap-2">
+                            <i class="fa-solid fa-images"></i> 瀏覽作品與藝廊
+                        </a>
+                        <button onclick="copyCurrentIntro()" class="px-4 py-2.5 rounded-xl glass-card hover:bg-white/10 text-ocean-foamLight text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2">
+                            <i class="fa-regular fa-copy text-ocean-seafoam"></i> 複製自我介紹
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= STATS / QUICK CARDS ================= -->
+        <section class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+            <div class="glass-card p-4 rounded-2xl text-center glass-card-hover border-t-2 border-t-ocean-seafoam">
+                <div class="text-2xl mb-1">🌊</div>
+                <div class="text-xs text-slate-300">年齡 Age</div>
+                <div class="text-lg font-bold text-ocean-seafoam">19 歲</div>
+            </div>
+            <div class="glass-card p-4 rounded-2xl text-center glass-card-hover border-t-2 border-t-ocean-sand">
+                <div class="text-2xl mb-1">🏝️</div>
+                <div class="text-xs text-slate-300">家鄉 Hometown</div>
+                <div class="text-lg font-bold text-ocean-sand">หนองบัวลำภู</div>
+            </div>
+            <div class="glass-card p-4 rounded-2xl text-center glass-card-hover border-t-2 border-t-ocean-teal">
+                <div class="text-2xl mb-1">🎓</div>
+                <div class="text-xs text-slate-300">就讀科系 Major</div>
+                <div class="text-lg font-bold text-ocean-foamLight">黎明科大數媒系</div>
+            </div>
+            <div class="glass-card p-4 rounded-2xl text-center glass-card-hover border-t-2 border-t-ocean-coral">
+                <div class="text-2xl mb-1">🎬</div>
+                <div class="text-xs text-slate-300">創作方向 Dream</div>
+                <div class="text-lg font-bold text-ocean-coral">插畫 & 原創動畫</div>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT ME & PERSONALITY (3 TRAITS) ================= -->
+        <section id="about" class="glass-card rounded-3xl p-6 sm:p-8 mb-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 space-y-1.5">
+                <span class="text-xs font-bold tracking-widest text-ocean-seafoam uppercase">01 / ABOUT ME & PERSONALITY</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-sparkles text-ocean-sand"></i> 關於我與個人特質
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300">先觀察，再創作——把複雜的訊息與生活感受整理成有溫度的畫面</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 特質 1 -->
+                <div class="p-6 rounded-2xl bg-ocean-blue/30 border border-ocean-seafoam/25 glass-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-ocean-seafoam/20 border border-ocean-seafoam/40 text-ocean-seafoam flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">獨立自主與熱愛自由</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        擁有極佳的獨立思考能力與個人步調，勇於跨越海洋來到台灣泰山追夢。習慣自主探索設計風格，不受傳統框架約束，激發無限創作可能。
+                    </p>
+                </div>
+
+                <!-- 特質 2 -->
+                <div class="p-6 rounded-2xl bg-ocean-blue/30 border border-ocean-sand/25 glass-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-ocean-sand/20 border border-ocean-sand/40 text-ocean-sand flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">數位多媒體創作熱忱</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        就讀於黎明科技大學數位多媒體系，專注於品牌視覺、數位插畫、互動設計與動態影像，對美學與軟體應用保有極高熱忱與持續學習的心。
+                    </p>
+                </div>
+
+                <!-- 特質 3 -->
+                <div class="p-6 rounded-2xl bg-ocean-blue/30 border border-ocean-coral/25 glass-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-ocean-coral/20 border border-ocean-coral/40 text-ocean-coral flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">豐富生活與觀察力</h3>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        喜歡閱讀以豐富內心世界，熱愛繪畫、運動、看動漫與生活攝影，細膩捕捉日常情感，並將生活中的體驗轉化為原創動畫與插畫素材。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= JOURNEY & ANIMATION ROADMAP + HOBBIES ================= -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            
+            <!-- Left 2 Columns: Ocean Journey & Animation Vision -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- Ocean Journey Story -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-teal/30 border border-ocean-seafoam/40 flex items-center justify-center text-ocean-seafoam text-lg">
+                            <i class="fa-solid fa-ship"></i>
+                        </div>
+                        <h2 class="text-xl font-bold text-white">跨越海洋的緣分 (Destination: Taishan)</h2>
+                    </div>
+
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-4">
+                        我來自泰國一個相對機會較少的地方——廊磨喃蒲府（Nong Bua Lamphu）。能夠幸運地飛越海洋來到台灣新北市泰山區（黎明科技大學）學習，我覺得這真的是命定中的奇妙緣分！🏖️
+                    </p>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        泰山是我追逐夢想的新舞台。雖然在異國學習需要適應與突破，但我帶著對繪畫與創作的熱忱，期待在這裡結交志同道合的好朋友，吸收專業知識，將自己的創意化為真實！
+                    </p>
+
+                    <div class="mt-6 pt-4 border-t border-ocean-seafoam/20 flex flex-wrap gap-2 text-xs">
+                        <span class="px-3 py-1 rounded-full bg-ocean-blue/50 text-ocean-seafoam border border-ocean-seafoam/30">🇹🇭 泰國廊磨喃蒲府 ✈️ 🇹🇼 台灣泰山</span>
+                        <span class="px-3 py-1 rounded-full bg-ocean-blue/50 text-ocean-sand border border-ocean-sand/30">🏫 黎明科技大學</span>
+                        <span class="px-3 py-1 rounded-full bg-ocean-blue/50 text-ocean-foamLight border border-ocean-foamLight/30">🌊 命定海洋緣分</span>
+                    </div>
+                </div>
+
+                <!-- Animation Project Vision -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border-l-4 border-l-ocean-seafoam">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-ocean-seafoam/20 border border-ocean-seafoam/30 flex items-center justify-center text-ocean-seafoam text-lg">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white">個人動畫短片夢想計劃</h3>
+                                <p class="text-xs text-ocean-seafoam">Original Animation Roadmap</p>
+                            </div>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-ocean-seafoam/20 text-ocean-seafoam border border-ocean-seafoam/30">In Progress</span>
+                    </div>
+
+                    <p class="text-slate-200 text-sm leading-relaxed mb-6">
+                        我的核心目標是將自己繪製的角色與故事賦予動態靈魂，製作出屬於自己的原創動畫作品！
+                    </p>
+
+                    <!-- Roadmap Bars -->
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-200 font-semibold">1. 角色與美術世界觀設定</span>
+                                <span class="text-ocean-seafoam font-bold">85%</span>
+                            </div>
+                            <div class="bg-ocean-deep/80 h-2.5 rounded-full overflow-hidden border border-ocean-seafoam/20">
+                                <div class="bg-gradient-to-r from-ocean-teal to-ocean-seafoam h-full w-[85%] rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-200 font-semibold">2. 分鏡腳本與動態預覽</span>
+                                <span class="text-ocean-sand font-bold">50%</span>
+                            </div>
+                            <div class="bg-ocean-deep/80 h-2.5 rounded-full overflow-hidden border border-ocean-sand/20">
+                                <div class="bg-gradient-to-r from-ocean-sand to-ocean-sun h-full w-[50%] rounded-full"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-slate-200 font-semibold">3. 剪輯與特效合成 (尋求夥伴交流!)</span>
+                                <span class="text-ocean-coral font-bold">30%</span>
+                            </div>
+                            <div class="bg-ocean-deep/80 h-2.5 rounded-full overflow-hidden border border-ocean-coral/20">
+                                <div class="bg-gradient-to-r from-ocean-coral to-rose-400 h-full w-[30%] rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Interactive Hobbies & Collaboration Callout -->
+            <div class="space-y-6">
+
+                <!-- Interactive Hobbies Section -->
+                <div class="glass-card rounded-3xl p-6">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-fish-fins text-ocean-seafoam"></i> 生活興趣與愛好 Hobbies
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div onclick="hobbyClick('手繪與數位插畫')" class="p-3.5 rounded-2xl bg-ocean-blue/30 border border-ocean-seafoam/20 hover:border-ocean-seafoam/60 transition-all cursor-pointer flex items-center gap-3 group">
+                            <div class="text-2xl p-2 rounded-xl bg-ocean-seafoam/20 group-hover:scale-110 transition-transform">🎨</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-ocean-seafoam">繪畫 & 看動漫</h4>
+                                <p class="text-xs text-slate-300">Digital Art & Anime Enthusiasm</p>
+                            </div>
+                        </div>
+
+                        <div onclick="hobbyClick('閱讀與攝影記錄')" class="p-3.5 rounded-2xl bg-ocean-blue/30 border border-ocean-seafoam/20 hover:border-ocean-seafoam/60 transition-all cursor-pointer flex items-center gap-3 group">
+                            <div class="text-2xl p-2 rounded-xl bg-ocean-teal/20 group-hover:scale-110 transition-transform">📚</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-ocean-foamLight">閱讀 & 生活攝影</h4>
+                                <p class="text-xs text-slate-300">Reading & Capturing Moments</p>
+                            </div>
+                        </div>
+
+                        <div onclick="hobbyClick('體育運動')" class="p-3.5 rounded-2xl bg-ocean-blue/30 border border-ocean-seafoam/20 hover:border-ocean-seafoam/60 transition-all cursor-pointer flex items-center gap-3 group">
+                            <div class="text-2xl p-2 rounded-xl bg-ocean-sand/20 group-hover:scale-110 transition-transform">🏃‍♀️</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-ocean-sand">體育運動</h4>
+                                <p class="text-xs text-slate-300">Sports & Staying Active</p>
+                            </div>
+                        </div>
+
+                        <div onclick="hobbyClick('追劇與影視靈感')" class="p-3.5 rounded-2xl bg-ocean-blue/30 border border-ocean-seafoam/20 hover:border-ocean-seafoam/60 transition-all cursor-pointer flex items-center gap-3 group">
+                            <div class="text-2xl p-2 rounded-xl bg-ocean-coral/20 group-hover:scale-110 transition-transform">🍿</div>
+                            <div>
+                                <h4 class="text-sm font-bold text-ocean-coral">追劇與影視靈感</h4>
+                                <p class="text-xs text-slate-300">Watching Series & Stories</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Callout Box for Editors/VFX classmates -->
+                <div class="glass-card rounded-3xl p-6 border border-ocean-seafoam/40 relative overflow-hidden bg-gradient-to-br from-ocean-deep via-ocean-blue/50 to-ocean-teal/40">
+                    <div class="absolute -top-2 -right-2 bg-ocean-coral text-white text-[10px] font-extrabold px-3 py-1 rounded-bl-xl shadow-lg tracking-wider uppercase">
+                        Collaborate
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-2 flex items-center gap-2">
+                        ✂️💻 尋找剪輯/特效大神！
+                    </h3>
+                    <p class="text-xs text-slate-200 leading-relaxed mb-4">
+                        如果你擅長影片剪輯、後製或特效處理，非常期待能跟你一起交流學習，互相組隊做出超棒的數位多媒體作品！
+                    </p>
+                    <button onclick="openModal()" class="w-full py-2.5 rounded-xl btn-sand font-bold text-xs transition-all text-center block shadow-md">
+                        🤝 點我留言 / 交流組隊
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= SKILLS & SOFTWARE PROFICIENCY ================= -->
+        <section id="skills" class="glass-card rounded-3xl p-6 sm:p-8 mb-8">
+            <div class="text-center max-w-2xl mx-auto mb-8 space-y-1.5">
+                <span class="text-xs font-bold tracking-widest text-ocean-seafoam uppercase">02 / SKILLS & SOFTWARE PROFICIENCY</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-ocean-seafoam"></i> 專業技能與繪圖軟體
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300">將創意構想轉化為視覺插畫、品牌設計與動態影音的數位工具箱</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Core Creative Skills -->
+                <div class="p-6 rounded-2xl bg-ocean-blue/25 border border-ocean-seafoam/25 space-y-5">
+                    <h3 class="text-lg font-bold text-ocean-seafoam border-b border-ocean-seafoam/20 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-ruler"></i> 創作與視覺設計能力
+                    </h3>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-semibold text-xs sm:text-sm text-slate-100">
+                            <span>手繪與電繪插畫 (Illustration)</span>
+                            <span class="text-ocean-seafoam font-bold">92%</span>
+                        </div>
+                        <div class="w-full bg-ocean-deep/80 h-2.5 rounded-full overflow-hidden border border-ocean-seafoam/20">
+                            <div class="bg-gradient-to-r from-ocean-teal to-ocean-seafoam h-full rounded-full w-[92%]"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-semibold text-xs sm:text-sm text-slate-100">
+                            <span>視覺與色彩構成 (Visual & Color Design)</span>
+                            <span class="text-ocean-sand font-bold">88%</span>
+                        </div>
+                        <div class="w-full bg-ocean-deep/80 h-2.5 rounded-full overflow-hidden border border-ocean-sand/20">
+                            <div class="bg-gradient-to-r from-ocean-sand to-ocean-sun h-full rounded-full w-[88%]"></div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between font-semibold text-xs sm:text-sm text-slate-100">
+                            <span>排版設計與互動網頁/多媒體整合</span>
+                            <span class="text-ocean-foamLight font-bold">85%</span>
+                        </div>
+                        <div class="w-full bg-ocean-deep/80 h-2.5 rounded-full overflow-hidden border border-ocean-foamLight/20">
+                            <div class="bg-gradient-to-r from-cyan-400 to-ocean-seafoam h-full rounded-full w-[85%]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software Tools -->
+                <div class="p-6 rounded-2xl bg-ocean-blue/25 border border-ocean-seafoam/25 space-y-5">
+                    <h3 class="text-lg font-bold text-ocean-sand border-b border-ocean-seafoam/20 pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-file"></i> 熟練繪圖與多媒體軟體
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="p-3.5 bg-ocean-deep/60 rounded-xl border border-ocean-seafoam/20 flex items-center gap-3 hover:border-ocean-seafoam/50 transition">
+                            <div class="w-10 h-10 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-sm shadow">Ps</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Photoshop</h4>
+                                <p class="text-xs text-slate-300">影像處理 / 電繪上色</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 bg-ocean-deep/60 rounded-xl border border-ocean-seafoam/20 flex items-center gap-3 hover:border-ocean-seafoam/50 transition">
+                            <div class="w-10 h-10 rounded-lg bg-amber-600 text-white font-bold flex items-center justify-center text-sm shadow">Ai</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Illustrator</h4>
+                                <p class="text-xs text-slate-300">向量插畫 / 品牌標誌</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 bg-ocean-deep/60 rounded-xl border border-ocean-seafoam/20 flex items-center gap-3 hover:border-ocean-seafoam/50 transition">
+                            <div class="w-10 h-10 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-xs shadow">CSP</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Clip Studio Paint</h4>
+                                <p class="text-xs text-slate-300">電繪漫畫 / 角色插畫</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 bg-ocean-deep/60 rounded-xl border border-ocean-seafoam/20 flex items-center gap-3 hover:border-ocean-seafoam/50 transition">
+                            <div class="w-10 h-10 rounded-lg bg-purple-600 text-white font-bold flex items-center justify-center text-sm shadow">Pr</div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">Premiere Pro</h4>
+                                <p class="text-xs text-slate-300">動態影像 / 基礎剪輯</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-1">
+                        <span class="text-xs font-semibold text-ocean-seafoam block mb-2">其他涉獵與創作工具：</span>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-ocean-blue/50 border border-ocean-seafoam/30 text-slate-100 text-xs px-3 py-1 rounded-full">Procreate</span>
+                            <span class="bg-ocean-blue/50 border border-ocean-seafoam/30 text-slate-100 text-xs px-3 py-1 rounded-full">Figma (UI/UX 基礎)</span>
+                            <span class="bg-ocean-blue/50 border border-ocean-seafoam/30 text-slate-100 text-xs px-3 py-1 rounded-full">Canva</span>
+                            <span class="bg-ocean-blue/50 border border-ocean-seafoam/30 text-slate-100 text-xs px-3 py-1 rounded-full">Creative Coding</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PORTFOLIO & LIFE GALLERY (MERGED) ================= -->
+        <section id="works" class="glass-card rounded-3xl p-6 sm:p-8 mb-8">
+            <div class="text-center max-w-2xl mx-auto mb-6 space-y-1.5">
+                <span class="text-xs font-bold tracking-widest text-ocean-seafoam uppercase">03 / PORTFOLIO & LIFE GALLERY</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-camera-retro text-ocean-seafoam"></i> 數位多媒體作品集與生活藝廊
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300">每一個作品與快門，都是一次重新整理問題與記錄生活的方法（點擊卡片可放大預覽）</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="flex justify-center gap-2 sm:gap-3 flex-wrap mb-8">
+                <button onclick="filterGallery('all', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-ocean-teal text-white shadow-md">
+                    全部展出 (09)
+                </button>
+                <button onclick="filterGallery('art', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ocean-blue/40 hover:bg-ocean-blue/70 text-slate-200 border border-ocean-seafoam/30">
+                    繪畫與視覺設計 (03)
+                </button>
+                <button onclick="filterGallery('web', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ocean-blue/40 hover:bg-ocean-blue/70 text-slate-200 border border-ocean-seafoam/30">
+                    網頁互動實驗 (02)
+                </button>
+                <button onclick="filterGallery('motion', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ocean-blue/40 hover:bg-ocean-blue/70 text-slate-200 border border-ocean-seafoam/30">
+                    動態影像練習 (02)
+                </button>
+                <button onclick="filterGallery('life', this)" class="gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ocean-blue/40 hover:bg-ocean-blue/70 text-slate-200 border border-ocean-seafoam/30">
+                    生活點滴寫真 (02)
+                </button>
+            </div>
+
+            <!-- Gallery & Works Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Item 1: Life Photo (image.png) -->
+                <div class="gallery-item life group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('image.png', '譚婷婷 - 個人生活照 (燦爛笑容 Moment)')">
+                    <div class="h-56 overflow-hidden relative bg-gradient-to-br from-ocean-blue to-ocean-deep">
+                        <img src="image.png" alt="譚婷婷 - 生活照" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';">
+                        <span class="absolute top-3 left-3 bg-ocean-teal/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">生活點滴</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-ocean-seafoam font-semibold">LIFE MOMENT · 2026</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">燦爛笑容 Moment</h3>
+                        <p class="text-xs text-slate-300 mt-1">記錄來到台灣泰山求學的日常與自信微笑。</p>
+                    </div>
+                </div>
+
+                <!-- Item 2: Art & Illustration -->
+                <div class="gallery-item art group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80', '數位插畫創作 - 水彩與數位色彩流動')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80" alt="插畫作品" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-ocean-coral/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">繪畫作品</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-ocean-coral font-semibold">ILLUSTRATION · 2026</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">水彩與數位色彩視覺創作</h3>
+                        <p class="text-xs text-slate-300 mt-1">融合手繪筆觸與電繪光影層次的色彩探索。</p>
+                    </div>
+                </div>
+
+                <!-- Item 3: Web Interaction (Lumen) -->
+                <div class="gallery-item web group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80', 'Lumen 光影展覽網站 - 捲動敘事與互動卡片')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Lumen 光影展覽網站" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-sky-600/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">網頁互動</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-sky-300 font-semibold">WEB INTERACTION · 2026</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">Lumen 光影展覽網站</h3>
+                        <p class="text-xs text-slate-300 mt-1">以捲動敘事與互動卡片介紹校內光影藝術展。</p>
+                    </div>
+                </div>
+
+                <!-- Item 4: Visual Identity (Tide) -->
+                <div class="gallery-item art group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=80', '潮汐品牌識別 TIDE - 海岸線視覺設計')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=800&q=80" alt="潮汐品牌識別" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-ocean-coral/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">視覺設計</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-ocean-coral font-semibold">VISUAL IDENTITY · 2026</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">潮汐品牌識別 (TIDE)</h3>
+                        <p class="text-xs text-slate-300 mt-1">從海岸線提取海浪節奏，轉換成一組海洋品牌視覺。</p>
+                    </div>
+                </div>
+
+                <!-- Item 5: Motion Study (Rhythm of Air) -->
+                <div class="gallery-item motion group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80', '空氣的節奏 RHYTHM OF AIR - 動態影像實驗')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80" alt="空氣的節奏" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-purple-600/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">動態影像</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-purple-300 font-semibold">MOTION STUDY · 2025</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">空氣的節奏 (Rhythm of Air)</h3>
+                        <p class="text-xs text-slate-300 mt-1">用幾何形狀、運動速度與環境聲音做一段動態練習。</p>
+                    </div>
+                </div>
+
+                <!-- Item 6: Life Photo (Ocean Freedom) -->
+                <div class="gallery-item life group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80', '海邊時光 - 擁抱自然與自由')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="海邊生活照" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-ocean-teal/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">生活點滴</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-ocean-seafoam font-semibold">LIFE MOMENT · 2025</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">海邊散心與熱愛自由</h3>
+                        <p class="text-xs text-slate-300 mt-1">聽海浪聲尋找創作靈感，感受無拘無束的海洋氣息。</p>
+                    </div>
+                </div>
+
+                <!-- Item 7: Editorial Design (Typography) -->
+                <div class="gallery-item art group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80', '字體採集誌 - 城市字體風景與編排設計')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="字體採集誌" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-ocean-coral/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">視覺設計</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-ocean-coral font-semibold">EDITORIAL DESIGN · 2025</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">字體採集誌 (A–Z)</h3>
+                        <p class="text-xs text-slate-300 mt-1">記錄城市與校園裡容易被忽略的招牌字體風景。</p>
+                    </div>
+                </div>
+
+                <!-- Item 8: Creative Coding (Orbit Lab) -->
+                <div class="gallery-item web group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80', 'Orbit 互動實驗室 - Creative Coding 粒子軌道')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Orbit 互動實驗室" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-sky-600/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">網頁互動</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-sky-300 font-semibold">CREATIVE CODING · 2025</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">Orbit 互動實驗室</h3>
+                        <p class="text-xs text-slate-300 mt-1">以滑鼠移動探索海洋星軌、速度與色彩變化。</p>
+                    </div>
+                </div>
+
+                <!-- Item 9: Short Film (Frame by Frame) -->
+                <div class="gallery-item motion group relative rounded-2xl overflow-hidden bg-ocean-deep/70 border border-ocean-seafoam/25 glass-card-hover cursor-pointer" onclick="openLightbox('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80', '一格一格的日常 FRAME BY FRAME - 短片剪輯作品')">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80" alt="一格一格的日常" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-purple-600/90 text-white text-[11px] px-2.5 py-1 rounded-full font-bold shadow">動態影像</span>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-[11px] text-purple-300 font-semibold">SHORT FILM · 2025</p>
+                        <h3 class="font-bold text-base text-white mt-0.5">一格一格的日常 (Frame by Frame)</h3>
+                        <p class="text-xs text-slate-300 mt-1">將日常片段剪輯成一封寫給自己的溫暖影像信。</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= MULTI-LANGUAGE TEXT SELECTOR ================= -->
+        <section id="intro-switcher" class="glass-card rounded-3xl p-6 sm:p-8 mb-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-ocean-seafoam/20">
+                <div>
+                    <span class="text-xs font-bold tracking-widest text-ocean-seafoam uppercase">04 / MULTILINGUAL INTRODUCTION</span>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2 mt-1">
+                        <i class="fa-solid fa-earth-asia text-ocean-seafoam"></i> 多語言自我介紹 (Language Switcher)
+                    </h2>
+                    <p class="text-xs text-slate-300 mt-1">請選擇語言版本，點擊按鈕即可一鍵複製，方便直接貼至 LINE 班群或社群平台！</p>
+                </div>
+
+                <!-- Switcher Buttons -->
+                <div class="flex bg-ocean-deep/90 p-1.5 rounded-2xl border border-ocean-seafoam/30 self-stretch sm:self-auto justify-center">
+                    <button id="tab-zh" onclick="switchLang('zh')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-ocean-teal text-white shadow">
+                        繁體中文
+                    </button>
+                    <button id="tab-pinyin" onclick="switchLang('pinyin')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-300 hover:text-white">
+                        中文 + 拼音
+                    </button>
+                    <button id="tab-th" onclick="switchLang('th')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-300 hover:text-white">
+                        ภาษาไทย
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content Boxes -->
+            <div class="relative min-h-[210px]">
+
+                <!-- 1. Traditional Chinese -->
+                <div id="content-zh" class="space-y-3 text-slate-100 text-sm sm:text-base leading-relaxed">
+                    <p class="text-base font-bold text-ocean-seafoam">大家好！很高興認識大家！✨</p>
+                    <p>
+                        我的名字叫<strong class="text-ocean-sand">譚婷婷（Tán Tíngtíng）</strong>🌸，今年 19 歲。剛從泰國 Nong Bua Lamphu（廊磨喃蒲府）的高中畢業🎓，現在就讀於台灣<strong class="text-ocean-seafoam">黎明科技大學數位多媒體系（Digital Media）</strong>大一！💻🎨
+                    </p>
+                    <p>
+                        我覺得能來到泰山學習真的是一種緣分呢！✈️🌏 因為來自一個機會相對較少的地方，能有機會飛越海洋來到這裡唸書，真的很幸運、也很珍惜！💖
+                    </p>
+                    <p>
+                        我的個性熱愛自由、獨立自主，興趣是手繪與數位插畫 🎨、閱讀與攝影 📚📷、運動 🏃‍♀️ 和看動漫追劇 🍿🎬。既然來到了這個專業，我很希望能把所學應用在自己的創作上，製作出屬於自己的原創動畫作品！🎥✨ 如果大家有擅長剪輯或特效的大神 ✂️💻，還請多多指教與指導，請大家多多關照囉！🤝🥰
+                    </p>
+                </div>
+
+                <!-- 2. Chinese + Pinyin -->
+                <div id="content-pinyin" class="hidden space-y-4 text-slate-100 text-sm sm:text-base leading-loose">
+                    <p class="text-base font-bold text-ocean-seafoam">
+                        <ruby>大<rt>dà</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>好<rt>hǎo</rt></ruby>！<ruby>很<rt>hěn</rt></ruby><ruby>高<rt>gāo</rt></ruby><ruby>興<rt>xìng</rt></ruby><ruby>認<rt>rèn</rt></ruby><ruby>識<rt>shi</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>家<rt>jiā</rt></ruby>！✨
+                    </p>
+                    <p>
+                        <ruby>我<rt>wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>名<rt>míng</rt></ruby><ruby>字<rt>zi</rt></ruby><ruby>叫<rt>jiào</rt></ruby> <strong class="text-ocean-sand"><ruby>譚<rt>Tán</rt></ruby><ruby>婷<rt>Tíng</rt></ruby><ruby>婷<rt>tíng</rt></ruby></strong>🌸，<ruby>今<rt>jīn</rt></ruby><ruby>年<rt>nián</rt></ruby> 19 <ruby>歲<rt>suì</rt></ruby>。<ruby>剛<rt>gāng</rt></ruby><ruby>從<rt>cóng</rt></ruby><ruby>泰<rt>Tài</rt></ruby><ruby>國<rt>guó</rt></ruby> Nong Bua Lamphu <ruby>的<rt>de</rt></ruby><ruby>高<rt>gāo</rt></ruby><ruby>中<rt>zhōng</rt></ruby><ruby>畢<rt>bì</rt></ruby><ruby>業<rt>yè</rt></ruby>🎓，<ruby>現<rt>xiàn</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>黎<rt>Lí</rt></ruby><ruby>明<rt>míng</rt></ruby><ruby>科<rt>kē</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>數<rt>shù</rt></ruby><ruby>位<rt>wèi</rt></ruby><ruby>媒<rt>méi</rt></ruby><ruby>體<rt>tǐ</rt></ruby><ruby>系<rt>xì</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>一<rt>yī</rt></ruby><ruby>新<rt>xīn</rt></ruby><ruby>生<rt>shēng</rt></ruby>！💻🎨
+                    </p>
+                    <p>
+                        <ruby>我<rt>wǒ</rt></ruby><ruby>覺<rt>jué</rt></ruby><ruby>得<rt>de</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>泰<rt>Tài</rt></ruby><ruby>山<rt>shān</rt></ruby><ruby>學<rt>xué</rt></ruby><ruby>習<rt>xí</rt></ruby><ruby>真<rt>zhēn</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>一<rt>yì</rt></ruby><ruby>種<rt>zhǒng</rt></ruby><ruby>緣<rt>yuán</rt></ruby><ruby>分<rt>fèn</rt></ruby><ruby>呢<rt>ne</rt></ruby>！✈️🌏 <ruby>因<rt>yīn</rt></ruby><ruby>為<rt>wèi</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>自<rt>zì</rt></ruby><ruby>一<rt>yí</rt></ruby><ruby>個<rt>gè</rt></ruby><ruby>機<rt>jī</rt></ruby><ruby>會<rt>huì</rt></ruby><ruby>相<rt>xiāng</rt></ruby><ruby>對<rt>duì</rt></ruby><ruby>較<rt>jiào</rt></ruby><ruby>少<rt>shǎo</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>地<rt>dì</rt></ruby><ruby>方<rt>fang</rt></ruby>，<ruby>能<rt>néng</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>機<rt>jī</rt></ruby><ruby>會<rt>huì</rt></ruby><ruby>飛<rt>fēi</rt></ruby><ruby>越<rt>yuè</rt></ruby><ruby>海<rt>hǎi</rt></ruby><ruby>洋<rt>yáng</rt></ruby><ruby>來<rt>lái</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>這<rt>zhè</rt></ruby><ruby>裡<rt>lǐ</rt></ruby><ruby>唸<rt>niàn</rt></ruby><ruby>書<rt>shū</rt></ruby>，<ruby>真<rt>zhēn</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>幸<rt>xìng</rt></ruby><ruby>運<rt>yùn</rt></ruby>！💖
+                    </p>
+                    <p>
+                        <ruby>我<rt>wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>興<rt>xìng</rt></ruby><ruby>趣<rt>qù</rt></ruby><ruby>是<rt>shì</rt></ruby><ruby>繪<rt>huì</rt></ruby><ruby>畫<rt>huà</rt></ruby> 🎨、<ruby>閱<rt>yuè</rt></ruby><ruby>讀<rt>dú</rt></ruby> 📚、<ruby>運<rt>yùn</rt></ruby><ruby>動<rt>dòng</rt></ruby> 🏃‍♀️ <ruby>和<rt>hé</rt></ruby><ruby>看<rt>kàn</rt></ruby><ruby>動<rt>dòng</rt></ruby><ruby>漫<rt>màn</rt></ruby> 🍿🎬。<ruby>很<rt>hěn</rt></ruby><ruby>希<rt>xī</rt></ruby><ruby>望<rt>wàng</rt></ruby><ruby>能<rt>néng</rt></ruby><ruby>製<rt>zhì</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>出<rt>chū</rt></ruby><ruby>屬<rt>shǔ</rt></ruby><ruby>於<rt>yú</rt></ruby><ruby>自<rt>zì</rt></ruby><ruby>己<rt>jǐ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>動<rt>dòng</rt></ruby><ruby>畫<rt>huà</rt></ruby><ruby>作<rt>zuò</rt></ruby><ruby>品<rt>pǐn</rt></ruby>！🎥✨ <ruby>請<rt>qǐng</rt></ruby><ruby>大<rt>dà</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>多<rt>duō</rt></ruby><ruby>關<rt>guān</rt></ruby><ruby>照<rt>zhào</rt></ruby>！🤝🥰
+                    </p>
+                </div>
+
+                <!-- 3. Thai Version -->
+                <div id="content-th" class="hidden space-y-3 text-slate-100 text-sm sm:text-base leading-relaxed font-thai">
+                    <p class="text-base font-bold text-ocean-seafoam">สวัสดีค่ะทุกคน! ดีใจที่ได้รู้จักทุกคนนะคะ 👋✨</p>
+                    <p>
+                        ฉันชื่อ <strong class="text-ocean-sand">譚婷婷 (Tán Tíngtíng / ถาน ถิงถิง)</strong> 🌸 อายุ 19 ปีค่ะ เพิ่งจบ ม.ปลาย จากจังหวัดหนองบัวลำภู ประเทศไทย 🎓 ตอนนี้เป็นนักศึกษาปี 1 <strong class="text-ocean-seafoam">สาขาวิชาดิจิทัลมีเดีย (Digital Media) มหาวิทยาลัยเทคโนโลยีลีหมิง (Lee-Ming Institute of Technology)</strong> ไต้หวันค่ะ! 💻🎨
+                    </p>
+                    <p>
+                        ฉันคิดว่าการได้มาเรียนที่ไท่ซานครั้งนี้ถือเป็นโชคชะตามากๆ เลยค่ะ ✈️🌏 เพราะมาจากจังหวัดที่ค่อนข้างมีโอกาสน้อย การได้รับโอกาสบินข้ามน้ำข้ามทะเลมาเรียนที่นี่ ทำให้รู้สึกโชคดีและดีใจมากจริงๆ ค่ะ 💖
+                    </p>
+                    <p>
+                        ฉันเป็นคนรักอิสระและพึ่งพาตัวเองได้ งานอดิเรกของฉันคือ วาดรูปภาพประกอบ 🎨 อ่านหนังสือและถ่ายภาพ 📚📷 เล่นกีฬา 🏃‍♀️ และดูอนิเมะ 🍿🎬 พอได้มาเรียนสาขานี้ ก็หวังว่าจะได้นำความรู้มาพัฒนาผลงานของตัวเอง และสร้างสรรค์ผลงานอนิเมชันของตัวเองให้สำเร็จค่ะ! 🎥✨ ถ้าเพื่อนๆ คนไหนเก่งเรื่องการตัดต่อหรือเทคนิคพิเศษ ✂️💻 ฝากแนะนำและชี้แนะด้วยนะคะ ฝากเนื้อฝากตัวด้วยค่ะ! 🤝🥰
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Action Toolbar -->
+            <div class="mt-6 pt-4 border-t border-ocean-seafoam/20 flex flex-wrap items-center justify-between gap-3">
+                <span id="currentLangLabel" class="text-xs text-slate-300">目前版本：繁體中文版</span>
+                <button onclick="copyCurrentIntro()" class="px-5 py-2.5 rounded-xl bg-ocean-teal hover:bg-ocean-seafoam hover:text-ocean-deep text-white text-xs font-bold transition-all flex items-center gap-2 shadow-md ml-auto">
+                    <i class="fa-regular fa-copy"></i> 複製目前文字 (Copy Text)
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT & CLASSMATE MESSAGE WALL ================= -->
+        <section id="contact" class="glass-card rounded-3xl p-6 sm:p-8 mb-8 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-1.5">
+                <span class="text-xs font-bold tracking-widest text-ocean-seafoam uppercase">05 / CONTACT & SOCIAL LINKS</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white flex items-center justify-center gap-2.5">
+                    <i class="fa-solid fa-address-book text-ocean-seafoam"></i> 聯絡資訊與社群連結
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300">一起做一個值得被看見的作品！歡迎設計合作、專案交流或認識交朋友</p>
+            </div>
+
+            <!-- Contact Info Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Email -->
+                <div onclick="copyContact('tingting.tan@lit.edu.tw', '電子郵件 Email')" class="p-4 rounded-2xl bg-ocean-blue/35 border border-ocean-seafoam/30 hover:border-ocean-seafoam transition cursor-pointer group">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-seafoam/20 text-ocean-seafoam flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-deep/70 text-ocean-seafoam border border-ocean-seafoam/30">點擊複製</span>
+                    </div>
+                    <h3 class="text-xs font-bold text-slate-300">電子郵件 Email</h3>
+                    <p class="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">tingting.tan@lit.edu.tw</p>
+                </div>
+
+                <!-- LINE ID -->
+                <div onclick="copyContact('tingting_11504', 'LINE ID')" class="p-4 rounded-2xl bg-ocean-blue/35 border border-emerald-400/30 hover:border-emerald-400 transition cursor-pointer group">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-line"></i>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-deep/70 text-emerald-300 border border-emerald-400/30">點擊複製</span>
+                    </div>
+                    <h3 class="text-xs font-bold text-slate-300">LINE 聯絡帳號</h3>
+                    <p class="text-xs sm:text-sm font-bold text-white mt-0.5">ID: tingting_11504</p>
+                </div>
+
+                <!-- Instagram -->
+                <div onclick="copyContact('@tingting.art_ocean', 'Instagram 帳號')" class="p-4 rounded-2xl bg-ocean-blue/35 border border-pink-400/30 hover:border-pink-400 transition cursor-pointer group">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-deep/70 text-pink-300 border border-pink-400/30">點擊複製</span>
+                    </div>
+                    <h3 class="text-xs font-bold text-slate-300">Instagram 繪畫與生活</h3>
+                    <p class="text-xs sm:text-sm font-bold text-white mt-0.5">@tingting.art_ocean</p>
+                </div>
+
+                <!-- Location / University -->
+                <div class="p-4 rounded-2xl bg-ocean-blue/35 border border-ocean-sand/30 hover:border-ocean-sand transition group">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="w-10 h-10 rounded-xl bg-ocean-sand/20 text-ocean-sand flex items-center justify-center text-lg group-hover:scale-110 transition">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-ocean-deep/70 text-ocean-sand border border-ocean-sand/30">Taiwan</span>
+                    </div>
+                    <h3 class="text-xs font-bold text-slate-300">所在學校與地區</h3>
+                    <p class="text-xs sm:text-sm font-bold text-white mt-0.5">新北市泰山區 · 黎明科大</p>
+                </div>
+            </div>
+
+            <div class="border-t border-ocean-seafoam/20 pt-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-comments text-ocean-seafoam"></i> 同學留言牆 (Classmate Greetings)
+                        </h3>
+                        <p class="text-xs text-slate-300 mt-0.5">歡迎留下你的聯繫方式或給婷婷加油打氣，一起組隊創作！</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <a href="mailto:tingting.tan@lit.edu.tw" class="px-4 py-2 rounded-xl bg-ocean-teal hover:bg-ocean-seafoam hover:text-ocean-deep text-white text-xs font-bold transition-all shadow-md flex items-center gap-1.5">
+                            <i class="fa-solid fa-envelope"></i> 寄信給婷婷
+                        </a>
+                        <button onclick="openModal()" class="px-4 py-2 rounded-xl btn-sand text-xs font-bold transition-all shadow-md">
+                            + 我要留言
+                        </button>
+                    </div>
+                </div>
+
+            <div id="messageList" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Initial Pre-loaded Messages -->
+                <div class="p-4 rounded-2xl bg-ocean-blue/30 border border-ocean-seafoam/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-xs text-ocean-seafoam">阿信 (Huang Xinyu)</span>
+                        <span class="text-[10px] text-slate-400">剛才</span>
+                    </div>
+                    <p class="text-xs text-slate-200">婷婷你好！我也是剛來泰山的同學，我也很喜歡追劇跟音樂創作，有機會一起用 AI 做影片喔！歡迎來台灣！🌊</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-ocean-blue/30 border border-ocean-seafoam/20">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-bold text-xs text-ocean-sand">黎明數媒系助教</span>
+                        <span class="text-[10px] text-slate-400">1小時前</span>
+                    </div>
+                    <p class="text-xs text-slate-200">歡迎來到黎明科技大學數位多媒體系！有任何學習上的問題或剪輯軟體操作問題，都可以隨時請教系上老師與學長姐喔！✨</p>
+                </div>
+            </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="text-center text-xs text-slate-300 py-6 border-t border-ocean-seafoam/20 space-y-2">
+            <p class="font-semibold text-white">🌊 譚婷婷 (Tán Tíngtíng) · 黎明科技大學 數位多媒體系 · 海洋個人主頁與作品集</p>
+            <p class="text-[11px] text-slate-300">Nong Bua Lamphu, Thailand 🇹🇭 ✈️ Taishan, New Taipei City, Taiwan 🇹🇼</p>
+        </footer>
+
+    </div>
+
+    <!-- ================= LIGHTBOX MODAL FOR GALLERY/WORKS ================= -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="glass-card max-w-2xl w-full rounded-3xl p-4 sm:p-6 relative border-2 border-ocean-seafoam/60 shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-ocean-deep/80 text-slate-200 hover:text-white flex items-center justify-center border border-ocean-seafoam/40">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="rounded-2xl overflow-hidden bg-ocean-deep max-h-[65vh] flex items-center justify-center">
+                <img id="lightboxImg" src="" alt="作品預覽" class="w-full h-full object-contain max-h-[65vh]" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';">
+            </div>
+            <p id="lightboxCaption" class="text-center text-sm font-bold text-ocean-seafoam mt-4"></p>
+        </div>
+    </div>
+
+    <!-- ================= MESSAGE MODAL ================= -->
+    <div id="messageModal" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-3xl p-6 sm:p-8 relative animate-float border-2 border-ocean-seafoam/50 shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+                💌 留一句話給譚婷婷
+            </h3>
+            <p class="text-xs text-slate-300 mb-4">歡迎給婷婷加油打氣、聊聊設計合作或留下交流方式喔！</p>
+
+            <form onsubmit="submitMessage(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-ocean-seafoam mb-1">你的名字 / 暱稱</label>
+                    <input type="text" id="senderName" required placeholder="例如：阿超 / 數媒系小明" class="w-full px-4 py-2.5 rounded-xl bg-ocean-deep/80 border border-ocean-seafoam/30 text-white text-xs focus:outline-none focus:border-ocean-seafoam">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-ocean-seafoam mb-1">留言內容</label>
+                    <textarea id="senderMsg" required rows="3" placeholder="例如：婷婷你好！我也很喜歡看動漫與插畫，有空可以一起聊聊～" class="w-full px-4 py-2.5 rounded-xl bg-ocean-deep/80 border border-ocean-seafoam/30 text-white text-xs focus:outline-none focus:border-ocean-seafoam"></textarea>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeModal()" class="w-1/3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs text-slate-300 font-semibold transition-all">
+                        取消
+                    </button>
+                    <button type="submit" class="w-2/3 py-2.5 rounded-xl btn-coral text-xs font-bold transition-all shadow-lg">
+                        送出留言 ✨
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Popup Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none glass-card px-5 py-3 rounded-2xl border border-ocean-seafoam shadow-2xl flex items-center gap-3">
+        <div id="toastIcon" class="text-ocean-seafoam text-lg"><i class="fa-solid fa-circle-check"></i></div>
+        <div id="toastMessage" class="text-xs font-bold text-white">已成功複製文本！</div>
+    </div>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        let currentLang = 'zh';
+
+        // Multilingual intro dictionary
+        const intros = {
+            zh: `大家好！很高興認識大家！👋✨
+我的名字叫譚婷婷（Tán Tíngtíng）🌸，今年 19 歲。剛從泰國 Nong Bua Lamphu（廊磨喃蒲府）的高中畢業🎓，現在就讀於台灣黎明科技大學數位多媒體系（Digital Media）大一！💻🎨
+
+我覺得能來到泰山學習真的是一種緣分呢！✈️🌏 因為來自一個機會相對較少的地方，能有機會飛越海洋來到這裡唸書，真的很幸運、也很珍惜！💖
+
+我的個性熱愛自由、獨立自主，興趣是手繪與數位插畫 🎨、閱讀與攝影 📚📷、運動 🏃‍♀️ 和看動漫追劇 🍿🎬。既然來到了這個專業，我很希望能把所學應用在自己的創作上，製作出屬於自己的原創動畫作品！🎥✨ 如果大家有擅長剪輯或特效的大神 ✂️💻，還請多多指教與指導，請大家多多關照囉！🤝🥰`,
+
+            pinyin: `大家好！很高興認識大家！dà jiā hǎo! hěn gāo xìng rèn shi dà jiā! ✨
+我的名字叫譚婷婷（Tán Tíngtíng）wǒ de míng zi jiào Tán Tíngtíng 🌸，今年 19 歲 jīn nián shí jiǔ suì。
+剛從泰國 Nong Bua Lamphu 的高中畢業 gāng cóng Tài guó Nong Bua Lamphu de gāo zhōng bì yè 🎓，
+現在是黎明科大數位多媒體系的大一新生 xiàn zài shì Lí míng kē dà shù wèi méi tǐ xì de dà yī xīn shēng！💻🎨
+
+我覺得能來到泰山學習真的是一種緣分呢！wǒ jué de néng lái dào Tài shān xué xí zhēn de shì yì zhǒng yuán fèn ne! ✈️🌏
+因為來自一個機會相對較少的地方 yīn wèi lái zì yí gè jī huì xiāng duì jiào shǎo de dì fang，
+能有機會飛越海洋來到這裡唸書，真的很幸運！néng yǒu jī huì fēi yuè hǎi yáng lái dào zhè lǐ niàn shū, zhēn de hěn xìng yùn! 💖
+
+我的興趣是繪畫、閱讀、運動和看動漫。wǒ de xìng qù shì huì huà, yuè dú, yùn dòng hé kàn dòng màn 🍿🎬
+我很希望能製作出屬於自己的動畫作品！zhì zuò chū shǔ yú zì jǐ de dòng huà zuò pǐn! 🎥✨
+請大家多多關照囉！qǐng dà jiā duō duō guān zhào luo! 🤝🥰`,
+
+            th: `สวัสดีค่ะทุกคน! ดีใจที่ได้รู้จักทุกคนนะคะ 👋✨
+ฉันชื่อ 譚婷婷 (Tán Tíngtíng / ถาน ถิงถิง) 🌸 อายุ 19 ปีค่ะ เพิ่งจบ ม.ปลาย จากจังหวัดหนองบัวลำภู ประเทศไทย 🎓 ตอนนี้เป็นนักศึกษาปี 1 สาขาวิชาดิจิทัลมีเดีย (Digital Media) มหาวิทยาลัยเทคโนโลยีลีหมิง (Lee-Ming Institute of Technology) ไต้หวันค่ะ! 💻🎨
+
+ฉันคิดว่าการได้มาเรียนที่ไท่ซานครั้งนี้ถือเป็นโชคชะตามากๆ เลยค่ะ ✈️🌏 เพราะมาจากจังหวัดที่ค่อนข้างมีโอกาสน้อย การได้รับโอกาสบินข้ามน้ำข้ามทะเลมาเรียนที่นี่ ทำให้รู้สึกโชคดีและดีใจมากจริงๆ ค่ะ 💖
+
+ฉันเป็นคนรักอิสระและพึ่งพาตัวเองได้ งานอดิเรกของฉันคือ วาดรูปภาพประกอบ 🎨 อ่านหนังสือและถ่ายภาพ 📚📷 เล่นกีฬา 🏃‍♀️ และดูอนิเมะ 🍿🎬 พอได้มาเรียนสาขานี้ ก็หวังว่าจะได้นำความรู้มาพัฒนาผลงานของตัวเอง และสร้างสรรค์ผลงานอนิเมชันของตัวเองให้สำเร็จค่ะ! 🎥✨ ถ้าเพื่อนๆ คนไหนเก่งเรื่องการตัดต่อหรือเทคนิคพิเศษ ✂️💻 ฝากแนะนำและชี้แนะด้วยนะคะ ฝากเนื้อฝากตัวด้วยค่ะ! 🤝🥰`
+        };
+
+        // Switch Language Tab
+        function switchLang(lang) {
+            currentLang = lang;
+            const tabs = ['zh', 'pinyin', 'th'];
+            const labels = {
+                zh: '目前版本：繁體中文版',
+                pinyin: '目前版本：中文 + 拼音對照版',
+                th: '目前版本：ภาษาไทย (ฉบับภาษาไทย)'
+            };
+
+            tabs.forEach(t => {
+                const tabBtn = document.getElementById(`tab-${t}`);
+                const contentDiv = document.getElementById(`content-${t}`);
+                
+                if (t === lang) {
+                    tabBtn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-ocean-teal text-white shadow";
+                    contentDiv.classList.remove('hidden');
+                } else {
+                    tabBtn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-300 hover:text-white";
+                    contentDiv.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('currentLangLabel').innerText = labels[lang];
+        }
+
+        // Gallery & Works Filter
+        function filterGallery(category, btnElement) {
+            const items = document.querySelectorAll('.gallery-item');
+            const buttons = document.querySelectorAll('.gallery-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.className = "gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-ocean-blue/40 hover:bg-ocean-blue/70 text-slate-200 border border-ocean-seafoam/30";
+            });
+            btnElement.className = "gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-ocean-teal text-white shadow-md";
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Lightbox Controls
+        function openLightbox(src, caption) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').innerText = caption;
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Copy Contact Helper
+        function copyContact(value, label) {
+            const textarea = document.createElement('textarea');
+            textarea.value = value;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`📋 已複製 ${label}：${value}`);
+            } catch (err) {
+                showToast(`ℹ️ ${label}：${value}`);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // Copy Text Function
+        function copyCurrentIntro() {
+            const textToCopy = intros[currentLang];
+            
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast('✨ 自我介紹已複製！可直接貼在 LINE 班群喔');
+                
+                confetti({
+                    particleCount: 50,
+                    spread: 70,
+                    origin: { y: 0.8 },
+                    colors: ['#75E6DA', '#189AB4', '#FF6F61', '#F7E7CE']
+                });
+            } catch (err) {
+                showToast('❌ 複製失敗，請手動複製文字');
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+
+        // Trigger Greeting Celebration
+        function triggerGreeting() {
+            confetti({
+                particleCount: 110,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#75E6DA', '#189AB4', '#D4F1F4', '#FF6F61', '#F7E7CE']
+            });
+
+            showToast('🌊 謝謝你的招呼！歡迎來到譚婷婷的海洋個人主頁');
+        }
+
+        // Hobby Card Click Interaction
+        function hobbyClick(hobbyName) {
+            showToast(`🎨 譚婷婷非常熱愛 ${hobbyName}！歡迎找她交流喔～`);
+            confetti({
+                particleCount: 30,
+                spread: 50,
+                origin: { y: 0.7 }
+            });
+        }
+
+        // Toast Notification System
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.innerText = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Modal Controls
+        function openModal() {
+            document.getElementById('messageModal').classList.remove('hidden');
+            document.getElementById('messageModal').classList.add('flex');
+        }
+        function closeModal() {
+            document.getElementById('messageModal').classList.add('hidden');
+            document.getElementById('messageModal').classList.remove('flex');
+        }
+
+        // Add Message to Wall
+        function submitMessage(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const msg = document.getElementById('senderMsg').value;
+
+            const list = document.getElementById('messageList');
+            const newCard = document.createElement('div');
+            newCard.className = "p-4 rounded-2xl bg-ocean-blue/40 border border-ocean-seafoam/40 animate-float";
+            newCard.innerHTML = `
+                <div class="flex items-center justify-between mb-2">
+                    <span class="font-bold text-xs text-ocean-seafoam">${name}</span>
+                    <span class="text-[10px] text-slate-300">剛剛</span>
+                </div>
+                <p class="text-xs text-slate-100">${msg}</p>
+            `;
+
+            list.prepend(newCard);
+            closeModal();
+            document.getElementById('senderName').value = '';
+            document.getElementById('senderMsg').value = '';
+
+            showToast('💌 留言已成功發布給譚婷婷！');
+            confetti({
+                particleCount: 60,
+                spread: 60,
+                origin: { y: 0.5 }
+            });
+        }
+
+        // Web Audio Synthesizer for Ambient Ocean Wave Sound
+        let audioCtx = null;
+        let isSoundPlaying = false;
+        let noiseNode = null;
+        let filterNode = null;
+        let soundInterval = null;
+
+        function toggleOceanSound() {
+            const soundIcon = document.getElementById('soundIcon');
+            const soundText = document.getElementById('soundText');
+
+            if (!isSoundPlaying) {
+                try {
+                    if (!audioCtx) {
+                        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    const bufferSize = audioCtx.sampleRate * 2;
+                    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                    const output = noiseBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        output[i] = Math.random() * 2 - 1;
+                    }
+
+                    noiseNode = audioCtx.createBufferSource();
+                    noiseNode.buffer = noiseBuffer;
+                    noiseNode.loop = true;
+
+                    filterNode = audioCtx.createBiquadFilter();
+                    filterNode.type = 'lowpass';
+                    filterNode.frequency.setValueAtTime(300, audioCtx.currentTime);
+
+                    const gainNode = audioCtx.createGain();
+                    gainNode.gain.setValueAtTime(0.08, audioCtx.currentTime);
+
+                    noiseNode.connect(filterNode);
+                    filterNode.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+
+                    noiseNode.start();
+
+                    let time = 0;
+                    soundInterval = setInterval(() => {
+                        time += 0.1;
+                        const freq = 300 + Math.sin(time) * 220;
+                        if (filterNode && audioCtx) {
+                            filterNode.frequency.setTargetAtTime(freq, audioCtx.currentTime, 0.2);
+                        }
+                    }, 200);
+
+                    isSoundPlaying = true;
+                    soundIcon.className = "fa-solid fa-volume-high text-ocean-seafoam";
+                    soundText.innerText = "播海浪音效中";
+                    showToast('🌊 已開啟擬真海浪聲效（Web Audio 播放）');
+
+                } catch (err) {
+                    showToast('⚠️ 瀏覽器限制聲效播放');
+                }
+            } else {
+                if (noiseNode) {
+                    noiseNode.stop();
+                    noiseNode.disconnect();
+                }
+                if (soundInterval) clearInterval(soundInterval);
+                isSoundPlaying = false;
+                soundIcon.className = "fa-solid fa-volume-xmark";
+                soundText.innerText = "海浪聲效";
+                showToast('🔇 已關閉海浪聲效');
+            }
+        }
+
+        // Ocean Canvas Floating Bubbles Animation
+        const canvas = document.getElementById('oceanCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const bubbles = Array.from({ length: 48 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 4 + 1.5,
+            alpha: Math.random() * 0.4 + 0.1,
+            speedY: - (Math.random() * 0.6 + 0.2),
+            speedX: (Math.random() - 0.5) * 0.3
+        }));
+
+        function animateBubbles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            bubbles.forEach(b => {
+                b.y += b.speedY;
+                b.x += b.speedX;
+
+                if (b.y < -10) {
+                    b.y = canvas.height + 10;
+                    b.x = Math.random() * canvas.width;
+                }
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(117, 230, 218, ${b.alpha})`;
+                ctx.strokeStyle = `rgba(255, 255, 255, ${b.alpha * 1.5})`;
+                ctx.lineWidth = 0.5;
+                ctx.fill();
+                ctx.stroke();
+            });
+
+            requestAnimationFrame(animateBubbles);
+        }
+
+        window.onload = function() {
+            animateBubbles();
+        };
+    </script>
+</body>
+</html>
